@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#111;
+    font-family:Arial,sans-serif;
+}
+
+.calculator{
+    width:350px;
+    background:#222;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(255,255,255,.1);
+}
+
+.display{
+    height:70px;
+    background:#000;
+    color:white;
+    font-size:30px;
+    text-align:right;
+    padding:15px;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.lyrics{
+    height:100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:#fff;
+    font-size:22px;
+    padding:10px;
+    opacity:0;
+    transition:1s;
+}
+
+.show{
+    opacity:1;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+button{
+    height:60px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+
+    <div class="display" id="display">0</div>
+
+    <div class="lyrics" id="lyrics"></div>
+
+    <div class="buttons">
+        <button onclick="press('7')">7</button>
+        <button onclick="press('8')">8</button>
+        <button onclick="press('9')">9</button>
+        <button onclick="press('/')">/</button>
+
+        <button onclick="press('4')">4</button>
+        <button onclick="press('5')">5</button>
+        <button onclick="press('6')">6</button>
+        <button onclick="press('*')">*</button>
+
+        <button onclick="press('1')">1</button>
+        <button onclick="press('2')">2</button>
+        <button onclick="press('3')">3</button>
+        <button onclick="press('-')">-</button>
+
+        <button onclick="press('0')">0</button>
+        <button onclick="press('.')">.</button>
+        <button onclick="startSong()">=</button>
+        <button onclick="press('+')">+</button>
+    </div>
+
+</div>
+
+<audio id="song" src="audio.mp3"></audio>
+
+<script>
+let display = document.getElementById("display");
+let lyricsBox = document.getElementById("lyrics");
+let song = document.getElementById("song");
+
+function press(val){
+    if(display.innerText === "0")
+        display.innerText = val;
+    else
+        display.innerText += val;
+}
+
+const lyricsData = [
+    { time: 0, text: "Pa'no sasabihin sa'yo" },
+    { time: 6, text: "Kung di rin naman ako ang 'yong gusto" },
+    { time: 13, text: "Di na ba magbabago ang isip mo" },
+    { time: 20, text: "Kasi lagi kitang naiisip jusko" },
+    { time: 29, text: "Hawak-hawak kita sa panaginip na 'to" },
+    { time: 36, text: "Sa paraisong ako ang 'yong gusto" },
+    { time: 44, text: "Di bale na" },
+    { time: 50, text: "kung kaibigan lang talaga" }
+];
+
+let started = false;
+
+function startSong(){
+    song.play();
+
+    lyricsBox.style.opacity = 1;
+
+    if (started) return;
+    started = true;
+
+    song.ontimeupdate = function () {
+        let current = song.currentTime;
+        let currentLyric = "";
+
+        for (let i = 0; i < lyricsData.length; i++) {
+            if (current >= lyricsData[i].time) {
+                currentLyric = lyricsData[i].text;
+            }
+        }
+
+        lyricsBox.textContent = currentLyric;
+        lyricsBox.classList.add("show");
+    };
+}
+</script>
+
+</body>
+</html>
